@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  merge_group:
+    types:
+      - checks_requested
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    if: ${{ !github.event.repository.private }}
+    name: ci / matrix
+    uses: rule-codes/.github/.github/workflows/swift-ci.yml@main
+    # The leg "Service" runs every suite against a postgres 18 server with POSTGRES_HOST set, so the laws also hold
+    # on PostgreSQL and a server that does not answer fails them.
+    with:
+      service-image: postgres:18
