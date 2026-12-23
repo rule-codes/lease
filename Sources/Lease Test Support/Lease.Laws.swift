@@ -1,5 +1,5 @@
 public import Lease
-public import SQL
+import SQL
 public import SQL_Test_Support
 
 extension Lease {
