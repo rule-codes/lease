@@ -4,7 +4,7 @@ import SQL_Test_Support
 
 extension Lease.Laws {
     static func attempts(
-        _ database: some ISO.`9075`.Database,
+        _ database: some ISO.`9075`.`3`.Database,
         _ laws: SQL_Test_Support::Laws.Collector
     ) async throws(Lease.Refusal) {
         laws.expect(

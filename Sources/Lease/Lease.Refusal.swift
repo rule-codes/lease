@@ -1,4 +1,4 @@
-public import ISO_9075_Call_Level_Interface
+public import ISO_9075_3
 
 extension Lease {
     public enum Refusal: Swift.Error, Hashable, Sendable {
@@ -9,7 +9,7 @@ extension Lease {
 }
 
 extension Lease.Refusal: SQL.Failure {
-    public init(_ error: ISO.`9075`.Error) {
+    public init(_ error: ISO.`9075`.`3`.Error) {
         self = .unavailable
     }
 }

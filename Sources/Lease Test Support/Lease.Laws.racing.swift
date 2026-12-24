@@ -4,7 +4,7 @@ import SQL_Test_Support
 
 extension Lease.Laws {
     static func racing(
-        _ database: some ISO.`9075`.Database,
+        _ database: some ISO.`9075`.`3`.Database,
         _ laws: SQL_Test_Support::Laws.Collector
     ) async throws(Lease.Refusal) {
         let (rounds, size) = (40, 16)
@@ -34,7 +34,7 @@ extension Lease.Laws {
 
     static func taken(
         at seconds: Swift.Int64,
-        from database: some ISO.`9075`.Database
+        from database: some ISO.`9075`.`3`.Database
     ) async -> Swift.Result<[Swift.String], Lease.Refusal> {
         do throws(Lease.Refusal) {
             return .success(try await take(at: seconds, limit: 1_000, from: database))

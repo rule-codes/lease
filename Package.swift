@@ -17,7 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/sql", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-9075", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-9075-3", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/sqlite", branch: "main"),
@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "SQL", package: "sql"),
                 .product(name: "SQL Macros", package: "sql"),
-                .product(name: "ISO 9075 Call-Level Interface", package: "iso-9075"),
+                .product(name: "ISO 9075-3", package: "iso-9075-3"),
                 .product(name: "Time", package: "time"),
             ]
         ),

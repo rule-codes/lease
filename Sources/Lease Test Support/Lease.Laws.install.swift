@@ -2,8 +2,8 @@ import Lease
 import SQL
 
 extension Lease.Laws {
-    static func install<Database: ISO.`9075`.Database>(_ database: Database) async throws(ISO.`9075`.Error) {
-        try await database.write { (connection: borrowing Database.Connection) throws(ISO.`9075`.Error) in
+    static func install<Database: ISO.`9075`.`3`.Database>(_ database: Database) async throws(ISO.`9075`.`3`.Error) {
+        try await database.write { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
             try #sql(
                 """
                 CREATE TABLE "leaseLawRows" (
