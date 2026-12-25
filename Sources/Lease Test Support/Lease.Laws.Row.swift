@@ -14,5 +14,7 @@ extension Lease.Laws {
         static var expiry: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp>> { \.held }
 
         static var limit: KeyPath<Definition, SQL.Columns.Stored<Self, Cardinal>> { \.attempts }
+
+        static var scheduled: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp>> { \.due }
     }
 }

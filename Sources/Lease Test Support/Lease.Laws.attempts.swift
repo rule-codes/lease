@@ -42,5 +42,12 @@ extension Lease.Laws {
             "misnumbered(2)"
         )
         laws.expect("a row that had its last attempt is not taken", try await take(at: 400, from: database), ["c#1"])
+
+        try await add("fraction", due: 400, to: database)
+        let fraction = try await record(1, of: "fraction", .rejected, at: 400, delay: .milliseconds(1_500), in: database)
+        laws.expect("a delay with a fraction of a second is rounded up to the next second", fraction.resumes, SQL_Test_Support::Laws.instant(402))
+        try await add("far", due: 400, to: database)
+        let far = try await record(1, of: "far", .rejected, at: 400, delay: .seconds(Swift.Int64.max - 1), in: database)
+        laws.expect("a delay past the last moment ends at that moment", far.resumes, SQL_Test_Support::Laws.instant(Swift.Int64.max))
     }
 }
