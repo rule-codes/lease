@@ -20,7 +20,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-9075-3", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
-        .package(url: "https://github.com/rule-codes/sqlite", branch: "main"),
+        .package(url: "https://github.com/rule-codes/sqlite", branch: "main", traits: ["SQL"]),
         .package(url: "https://github.com/rule-codes/postgresql", branch: "main", traits: ["Socket"]),
     ],
     targets: [
