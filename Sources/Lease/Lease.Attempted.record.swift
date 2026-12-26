@@ -21,7 +21,7 @@ extension Lease.Attempted {
             try row.where { $0.number.eq(#bind(number)) && !$0.concluded }.fetch.exists(connection)
         }
         guard expected else { throw .misnumbered(number) }
-        let next: Time.Instant? = verdict == .accepted || number >= limit ? nil : .init(wholeSecondAfter: delay, from: moment)
+        let next: Time.Instant? = verdict == .accepted || number >= limit ? nil : moment.ceiled(to: Time.Second.self, after: delay)
         let made = attempt(next)
         try Lease.Refusal.database { () throws(ISO.`9075`.`3`.Error) in
             try Attempt.insert { made }.execute(connection)
