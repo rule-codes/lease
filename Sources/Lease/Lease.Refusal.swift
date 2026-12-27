@@ -1,7 +1,7 @@
 public import ISO_9075_3
 
 extension Lease {
-    public enum Refusal: Swift.Error, Hashable, Sendable {
+    public enum Refusal: Swift.Error, Hashable {
         case notFound
         case misnumbered(Cardinal)
         case unavailable
