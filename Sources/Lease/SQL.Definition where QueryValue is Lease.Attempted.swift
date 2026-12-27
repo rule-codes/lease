@@ -5,7 +5,7 @@ extension SQL.Definition where QueryValue: Lease.Attempted {
         QueryValue.Attempt.where { $0[keyPath: QueryValue.Attempt.row].eq(QueryValue.columns.primaryKey) }
     }
 
-    public var number: some SQL.Query.Expression<Cardinal> {
+    public var number: SQL.Expression<Cardinal> {
         SQL.Expression("(\(attempted.count() + 1))", as: Cardinal.self)
     }
 
