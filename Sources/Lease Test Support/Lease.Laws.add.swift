@@ -22,7 +22,7 @@ extension Lease.Laws {
     ) async throws(Lease.Refusal) -> [Swift.String] {
         let moment = SQL_Test_Support::Laws.instant(seconds)
         return try await database.write(as: Lease.Refusal.self) { (connection: borrowing Database.Connection) throws(ISO.`9075`.`3`.Error) in
-            let rows = try Row.all.leased(at: moment, until: moment.advanced(by: .seconds(60)), limit: limit, on: connection)
+            let rows = try Row.all.leased(at: moment, until: moment.ceiled(to: Time.Second.self, after: .seconds(60)), limit: limit, on: connection)
             return rows.map { "\($0.row.id)#\($0.number)" }
         }
     }

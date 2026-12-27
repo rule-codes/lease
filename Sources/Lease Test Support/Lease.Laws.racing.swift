@@ -7,21 +7,24 @@ extension Lease.Laws {
         _ database: some ISO.`9075`.`3`.Database,
         _ laws: SQL_Test_Support::Laws.Collector
     ) async throws(Lease.Refusal) {
-        let (rounds, size) = (40, 16)
         var twice: Swift.Set<Swift.String> = []
         var missed: Swift.Set<Swift.String> = []
-        for round in 0..<rounds {
-            let seconds = 10_000 + Swift.Int64(round) * 1_000
+        for seconds in stride(from: Swift.Int64(10_000), to: 50_000, by: 1_000) {
             var added: Swift.Set<Swift.String> = []
-            for index in 0..<size {
-                let id = "race_\(round)_\(index)"
+            for index in 0..<16 {
+                let id = "race_\(seconds)_\(index)"
                 try await add(id, due: seconds, limit: 1, to: database)
                 added.insert("\(id)#1")
             }
             async let first = taken(at: seconds, from: database)
             async let second = taken(at: seconds, from: database)
-            let (one, two) = await (first, second)
-            let ours = (try one.get() + two.get()).filter(added.contains)
+            var ours: [Swift.String] = []
+            for taken in await [first, second] {
+                switch taken {
+                case .success(let entries): ours.append(contentsOf: entries.filter(added.contains))
+                case .failure(let refusal): throw refusal
+                }
+            }
             twice.formUnion(Swift.Dictionary(grouping: ours) { $0 }.filter { $0.value.count > 1 }.keys)
             missed.formUnion(added.subtracting(ours))
             for entry in Swift.Set(ours) {
