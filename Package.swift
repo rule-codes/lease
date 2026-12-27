@@ -46,6 +46,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Lease"),
                 .target(name: "Lease Test Support"),
+                .product(name: "ISO 9075-3", package: "iso-9075-3"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
                 .product(name: "PostgreSQL", package: "postgresql"),
