@@ -15,6 +15,7 @@ extension Lease.Laws {
         try await taking(database, laws)
         try await attempts(database, laws)
         try await racing(database, laws)
+        try await withdrawing(database, laws)
         return laws.violations
     }
 }

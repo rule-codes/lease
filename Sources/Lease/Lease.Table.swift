@@ -3,3 +3,9 @@ extension Lease {
         static var expiry: KeyPath<Definition, SQL.Columns.Stored<Self, Lease.Stamp>> { get }
     }
 }
+
+extension Lease.Table {
+    public static var withdrawn: SQL.Where<Self> {
+        Self.where { $0[keyPath: expiry].eq(Lease.Stamp(Lease.withdrawn)) }
+    }
+}

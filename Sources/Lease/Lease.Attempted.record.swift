@@ -14,7 +14,7 @@ extension Lease.Attempted {
         let key = PrimaryKey(output: key)
         let row = Self.where { $0.primaryKey.eq(key) }
         let limit = try Lease.Refusal.database { () throws(ISO.`9075`.`3`.Error) in
-            try row.hold(until: Lease.free).returning { $0[keyPath: Self.limit] }.fetch.one(connection)
+            try row.where { $0[keyPath: Self.expiry] >= Lease.Stamp(Lease.free) }.hold(until: Lease.free).returning { $0[keyPath: Self.limit] }.fetch.one(connection)
         }
         guard let limit else { throw .notFound }
         let expected = try Lease.Refusal.database { () throws(ISO.`9075`.`3`.Error) in
