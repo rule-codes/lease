@@ -7,9 +7,10 @@ import PostgreSQL_SQL
 import PostgreSQL_Test_Support
 import SQLite
 import SQLite_SQL
+import Standard_Library_Extensions_Test_Support
 import Testing
 
-@Suite(.timeLimit(.minutes(5))) struct `Lease.Laws Tests` {
+@Suite(.hang) struct `Lease.Laws Tests` {
     @Test func `the lease keeps its laws on SQLite`() async throws {
         let violations = try await Lease.Laws.violations(of: try SQLite.Database())
         #expect(violations == [])
