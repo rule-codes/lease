@@ -50,6 +50,14 @@ let package = Package(
                 .product(name: "ISO 9075-3", package: "iso-9075-3"),
                 .product(name: "SQLite", package: "sqlite"),
                 .product(name: "SQLite SQL", package: "sqlite"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+            ]
+        ),
+        .testTarget(
+            name: "Lease Live Tests",
+            dependencies: [
+                .target(name: "Lease"),
+                .target(name: "Lease Test Support"),
                 .product(name: "PostgreSQL", package: "postgresql"),
                 .product(name: "PostgreSQL SQL", package: "postgresql"),
                 .product(name: "PostgreSQL Test Support", package: "postgresql"),
